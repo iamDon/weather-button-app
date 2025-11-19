@@ -1,5 +1,6 @@
 import random
 import tkinter as tk
+from pathlib import Path
 
 CITIES = [
     "New York, NY",
@@ -39,6 +40,18 @@ def on_button_click():
 # --- GUI setup ---
 root = tk.Tk()
 root.title("Random US Weather")
+
+# Try to load the logo image
+logo_path = Path(__file__).parent / "assets" / "logo.png"
+logo_image = None
+
+if logo_path.exists():
+    try:
+        logo_image = tk.PhotoImage(file=str(logo_path))
+        logo_label = tk.Label(root, image=logo_image)
+        logo_label.pack(pady=10)
+    except Exception as e:
+        print(f"Could not load logo: {e}")
 
 # Main label
 forecast_label = tk.Label(root, text="Click the button for a random forecast!", pady=20)
